@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, FileText, MapPin } from 'lucide-react';
+import { ArrowUpRight, FileText, Mail, MapPin } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { ThemeToggle } from './ThemeToggle';
 import { GithubIcon, LinkedinIcon } from './SocialIcons';
@@ -152,6 +152,24 @@ export const EditorialSidebar: React.FC<EditorialSidebarProps> = ({
           >
             curl cv.md
           </button>
+
+          <a
+            href="#contact"
+            onClick={(e) => {
+              const el = document.getElementById('contact');
+              if (el) {
+                e.preventDefault();
+                el.scrollIntoView({ behavior: 'smooth' });
+                if (window.location.hash !== '#contact') {
+                  window.history.pushState(null, '', '#contact');
+                }
+              }
+            }}
+            className="inline-flex items-center gap-1 text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
+          >
+            <Mail size={14} />
+            <span>Contact</span>
+          </a>
         </div>
       </div>
     </aside>

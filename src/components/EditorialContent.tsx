@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, ChevronDown, ChevronUp, CheckCircle2, Terminal, Mail, ArrowRight, ArrowLeft } from 'lucide-react';
 import { PERSONAL_INFO, PROJECTS, EXPERIENCES, EDUCATION, CODE_SNIPPET } from '../data/portfolioData';
+import { ContactForm } from './ContactForm';
 
 interface EditorialContentProps {
   activeSection: string;
@@ -557,8 +558,44 @@ export const EditorialContent: React.FC<EditorialContentProps> = ({
         </div>
       )}
 
+      {/* Contact Section */}
+      <section
+        id="contact"
+        aria-labelledby="contact-heading"
+        className="pt-10 sm:pt-12 mt-12 border-t border-[var(--border)] scroll-mt-10 animate-content-fade"
+      >
+        <div className="flex items-center justify-between mb-2">
+          <p className="section-index m-0">contact</p>
+          <span className="font-mono text-[11px] text-[var(--dim)]">direct inquiry</span>
+        </div>
+
+        <h2
+          id="contact-heading"
+          className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--ink)] mb-1.5"
+        >
+          Get in touch
+        </h2>
+
+        <p className="text-xs sm:text-sm text-[var(--muted)] mb-6 max-w-[60ch] leading-relaxed">
+          Open to entry-level .NET Developer, Software Engineer, and backend engineering opportunities. Send a message below and I&apos;ll respond as soon as possible.
+        </p>
+
+        <ContactForm />
+
+        <p className="mt-5 text-xs sm:text-[13px] text-[var(--muted)] flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span>Prefer email? Feel free to reach out directly.</span>
+          <a
+            href={`mailto:${PERSONAL_INFO.email}`}
+            className="editorial-link inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[var(--ink)]"
+          >
+            <Mail size={12} className="text-[var(--accent)] shrink-0" />
+            <span>{PERSONAL_INFO.email}</span>
+          </a>
+        </p>
+      </section>
+
       {/* Persistent Footer & Endpoints */}
-      <footer id="contact" className="pt-8 sm:pt-10 mt-12 border-t border-[var(--border)] text-[var(--muted)]">
+      <footer className="pt-8 sm:pt-10 mt-10 border-t border-[var(--border)] text-[var(--muted)]">
         <div className="pb-6 border-b border-[var(--border)]">
           <p className="font-mono text-xs uppercase tracking-wider text-[var(--dim)] mb-3">
             Endpoints &amp; Contact

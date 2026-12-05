@@ -6,6 +6,7 @@
    ========================================================================== */
 
 :root {
+  color-scheme: dark;
   --bg: #0c0d10;
   --bg-soft: #13161c;
   --bg-card: #151821;
@@ -18,11 +19,15 @@
   --dim: #5c636f;
   --accent: #34d399;
   --accent-soft: rgba(52, 211, 153, 0.12);
+  --danger: #fb7185;
+  --danger-soft: rgba(244, 63, 94, 0.12);
+  --warning: #fbbf24;
   --code-bg: rgba(0, 0, 0, 0.4);
   --subtle-card: rgba(255, 255, 255, 0.03);
 }
 
 [data-theme='light'] {
+  color-scheme: light;
   --bg: #fafaf9;
   --bg-soft: #f2f2ef;
   --bg-card: #ffffff;
@@ -35,6 +40,9 @@
   --dim: #888f9a;
   --accent: #059669;
   --accent-soft: rgba(5, 150, 105, 0.08);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.08);
+  --warning: #b45309;
   --code-bg: rgba(0, 0, 0, 0.04);
   --subtle-card: rgba(0, 0, 0, 0.02);
 }
